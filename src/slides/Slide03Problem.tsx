@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Sparkles,
 } from 'lucide-react'
+import photomathLogo from '../assets/logos/photomath.png'
 import { AnimatedText } from '../components/AnimatedText'
 import { InteractiveBentoCard } from '../components/BentoSurface'
 import {
@@ -23,6 +24,17 @@ const COMPARISON_ITEMS: ExpandableCardItem[] = [
     id: 'photomath',
     badge: 'Бағдарлама',
     title: 'Photomath',
+    displayTitle: (
+      <span className="inline-flex items-center gap-3">
+        <img
+          src={photomathLogo}
+          alt="Photomath логотипі"
+          draggable={false}
+          className="h-9 w-9 shrink-0 rounded-xl object-cover opacity-[0.78] ring-1 ring-white/25 shadow-[0_6px_16px_rgba(12,6,34,0.45)]"
+        />
+        <span>Photomath</span>
+      </span>
+    ),
     icon: <Calculator className="h-3.5 w-3.5 text-violet-200" />,
     summary: (
       <p>
