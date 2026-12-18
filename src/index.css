@@ -4,8 +4,8 @@
   :root {
     --bg-deep: #241B4D;
     --bg-indigo: #3B2D7A;
-    --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', sans-serif;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    --font-display: 'Montserrat Variable', 'Golos Text Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Golos Text Variable', 'Montserrat Variable', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   html,
