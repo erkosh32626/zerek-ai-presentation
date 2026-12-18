@@ -26,13 +26,13 @@ export function IOSStatusBar({ currentSlide }: IOSStatusBarProps) {
   const totalPadded = String(TOTAL_SLIDES).padStart(2, '0')
 
   return (
-    <header className="relative z-30 flex h-14 w-full shrink-0 items-center justify-between px-6 sm:px-10 select-none">
+    <header className="relative z-30 flex h-16 sm:h-[70px] w-full shrink-0 items-center justify-between px-5 sm:px-10 select-none">
       {/* Left: iOS Time */}
-      <div className="flex items-center gap-2 text-[15px] font-semibold tracking-tight text-white/95 tabular-nums">
+      <div className="flex items-center gap-2 text-[15px] sm:text-[17px] font-semibold tracking-tight text-white/95 tabular-nums">
         <span>{timeStr}</span>
       </div>
 
-      {/* Center: Glossy Black Dynamic Island Capsule */}
+      {/* Center: Glossy Black Dynamic Island Capsule (enlarged for whiteboard/projector readability) */}
       <div className="pointer-events-auto absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <motion.div
           layout
@@ -46,14 +46,14 @@ export function IOSStatusBar({ currentSlide }: IOSStatusBarProps) {
           }}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
-          className="dynamic-island relative flex h-[38px] items-center gap-3 overflow-hidden rounded-full px-4 sm:px-5"
+          className="dynamic-island relative flex h-[42px] sm:h-[50px] items-center gap-2.5 sm:gap-3.5 overflow-hidden rounded-full px-4 sm:px-7"
         >
           {/* Subtle front-facing camera sensor dot */}
           <span
             aria-hidden="true"
-            className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-full bg-[#1C1B2E] ring-1 ring-white/10"
+            className="relative flex h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 items-center justify-center rounded-full bg-[#1C1B2E] ring-1 ring-white/15"
           >
-            <span className="h-1 w-1 rounded-full bg-indigo-400/70" />
+            <span className="h-1.5 w-1.5 rounded-full bg-indigo-400/75" />
           </span>
 
           {/* Elastic slide indicator text */}
@@ -69,12 +69,12 @@ export function IOSStatusBar({ currentSlide }: IOSStatusBarProps) {
                   stiffness: 460,
                   damping: 28,
                 }}
-                className="flex items-center gap-2 whitespace-nowrap text-[13px] font-semibold tracking-tight text-white/95"
+                className="flex items-center gap-2 sm:gap-2.5 whitespace-nowrap font-display text-[14px] sm:text-[17px] lg:text-[18px] font-bold tracking-tight text-white"
               >
                 <span className="tabular-nums text-violet-300">
                   {currentSlide.number} / {totalPadded}
                 </span>
-                <span className="text-white/35">•</span>
+                <span className="text-white/40">•</span>
                 <span className="text-white">{currentSlide.shortTitle}</span>
               </motion.div>
             </AnimatePresence>
@@ -83,34 +83,34 @@ export function IOSStatusBar({ currentSlide }: IOSStatusBarProps) {
           {/* Live subtle violet activity pulse */}
           <span
             aria-hidden="true"
-            className="h-2 w-2 shrink-0 rounded-full bg-violet-400 shadow-[0_0_10px_rgba(167,139,250,0.9)]"
+            className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rounded-full bg-violet-400 shadow-[0_0_12px_rgba(167,139,250,0.95)]"
           />
         </motion.div>
       </div>
 
       {/* Right: Cellular Signal, Wi-Fi, Battery */}
-      <div className="flex items-center gap-2.5 text-white/95">
+      <div className="flex items-center gap-2.5 sm:gap-3 text-white/95">
         {/* Signal Bars */}
-        <div className="hidden sm:flex items-end gap-[2px] h-3" aria-label="Желі сигналы">
-          <span className="h-[4px] w-[3px] rounded-[1px] bg-white/90" />
-          <span className="h-[6.5px] w-[3px] rounded-[1px] bg-white/90" />
-          <span className="h-[9px] w-[3px] rounded-[1px] bg-white/90" />
-          <span className="h-[11.5px] w-[3px] rounded-[1px] bg-white/95" />
+        <div className="hidden sm:flex items-end gap-[2.5px] h-3.5" aria-label="Желі сигналы">
+          <span className="h-[5px] w-[3.5px] rounded-[1px] bg-white/90" />
+          <span className="h-[8px] w-[3.5px] rounded-[1px] bg-white/90" />
+          <span className="h-[11px] w-[3.5px] rounded-[1px] bg-white/90" />
+          <span className="h-[14px] w-[3.5px] rounded-[1px] bg-white/95" />
         </div>
 
         {/* Wi-Fi */}
-        <Wifi className="h-[15px] w-[15px] stroke-[2.3] text-white/95" aria-label="Wi-Fi" />
+        <Wifi className="h-[16px] w-[16px] sm:h-[18px] sm:w-[18px] stroke-[2.3] text-white/95" aria-label="Wi-Fi" />
 
         {/* iOS Battery */}
-        <div className="flex items-center gap-1" aria-label="Батарея 100%">
-          <span className="hidden md:inline text-[12px] font-medium text-white/85 tabular-nums">
+        <div className="flex items-center gap-1.5" aria-label="Батарея 100%">
+          <span className="hidden md:inline text-[13px] font-semibold text-white/90 tabular-nums">
             100%
           </span>
           <div className="flex items-center">
-            <div className="relative flex h-[12px] w-[23px] items-center rounded-[3.5px] border border-white/75 p-[1.5px]">
+            <div className="relative flex h-[13px] w-[25px] items-center rounded-[4px] border border-white/80 p-[1.5px]">
               <div className="h-full w-full rounded-[1.5px] bg-white" />
             </div>
-            <div className="ml-[1.5px] h-[4.5px] w-[2px] rounded-r-full bg-white/70" />
+            <div className="ml-[1.5px] h-[5px] w-[2.5px] rounded-r-full bg-white/75" />
           </div>
         </div>
       </div>
