@@ -57,7 +57,7 @@ export function Slide06LiveDemo() {
               </div>
               <div className="flex items-center gap-1.5 truncate rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[12px] font-medium text-violet-100/90">
                 <Globe className="h-3.5 w-3.5 shrink-0 text-violet-300" />
-                <span className="truncate">eseptaldau-ai.vercel.app</span>
+                <span className="truncate">Zerek AI • Веб-прототип</span>
               </div>
             </div>
 

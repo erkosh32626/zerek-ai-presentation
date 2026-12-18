@@ -46,8 +46,7 @@ const RESEARCH_ITEMS: ExpandableCardItem[] = [
             </div>
             <p className="text-[14px] text-violet-50/90">
               Абай атындағы ҚазҰПУ, МФК-241 тобының ғылыми жобасы; браузерде
-              қосымша бағдарламасыз жұмыс істейтін «ЕсепТалдау AI» веб-прототипі
-              (eseptaldau-ai.vercel.app).
+              қосымша бағдарламасыз жұмыс істейтін «Zerek AI» веб-прототипі.
             </p>
           </div>
         </div>

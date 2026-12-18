@@ -63,7 +63,7 @@ const CONCLUSION_ITEMS: ExpandableCardItem[] = [
             onClick={(e) => e.stopPropagation()}
             className="font-semibold text-violet-200 underline decoration-violet-300/60 underline-offset-2 hover:text-white"
           >
-            https://eseptaldau-ai.vercel.app/
+            Zerek AI — Тікелей веб-прототип ↗
           </a>
         </div>
       </>
