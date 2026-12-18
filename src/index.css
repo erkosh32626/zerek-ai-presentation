@@ -1,0 +1,481 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-deep: #241B4D;
+    --bg-indigo: #3B2D7A;
+    --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #241B4D;
+    color: #ffffff;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Deep Purple & Indigo Satin Backdrop (#241B4D -> #3B2D7A) */
+.zerek-canvas-bg {
+  background:
+    radial-gradient(62% 58% at 18% 22%, rgba(124, 96, 232, 0.34) 0%, rgba(59, 45, 122, 0) 70%),
+    radial-gradient(56% 54% at 84% 78%, rgba(114, 83, 219, 0.32) 0%, rgba(36, 27, 77, 0) 72%),
+    radial-gradient(45% 40% at 50% 0%, rgba(154, 130, 255, 0.16) 0%, rgba(36, 27, 77, 0) 70%),
+    linear-gradient(135deg, #241B4D 0%, #2F2364 48%, #3B2D7A 100%);
+}
+
+/* Satin Claymorphism / Glassmorphism Bento Panel */
+.bento-clay-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.17) 0%,
+    rgba(255, 255, 255, 0.08) 52%,
+    rgba(196, 181, 253, 0.09) 100%
+  );
+  backdrop-filter: blur(36px) saturate(145%);
+  -webkit-backdrop-filter: blur(36px) saturate(145%);
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.42),
+    inset 0 -14px 28px rgba(20, 12, 54, 0.24),
+    0 28px 64px -16px rgba(10, 6, 30, 0.56),
+    0 8px 20px -8px rgba(16, 10, 44, 0.35);
+}
+
+.bento-clay-highlight {
+  background: linear-gradient(
+    145deg,
+    rgba(154, 118, 255, 0.34) 0%,
+    rgba(116, 84, 238, 0.22) 52%,
+    rgba(192, 132, 252, 0.18) 100%
+  );
+  border-color: rgba(216, 180, 254, 0.58);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.55),
+    inset 0 -14px 28px rgba(32, 16, 92, 0.28),
+    0 0 34px -6px rgba(167, 139, 250, 0.55),
+    0 26px 56px -14px rgba(10, 6, 30, 0.58);
+}
+
+.bento-clay-emerald {
+  background: linear-gradient(
+    145deg,
+    rgba(52, 211, 153, 0.26) 0%,
+    rgba(20, 184, 166, 0.14) 55%,
+    rgba(124, 96, 232, 0.12) 100%
+  );
+  border-color: rgba(110, 231, 183, 0.5);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.48),
+    inset 0 -14px 28px rgba(8, 52, 46, 0.26),
+    0 0 30px -6px rgba(52, 211, 153, 0.42),
+    0 24px 52px -14px rgba(10, 6, 30, 0.55);
+}
+
+.bento-clay-amber {
+  background: linear-gradient(
+    145deg,
+    rgba(251, 191, 36, 0.2) 0%,
+    rgba(167, 139, 250, 0.14) 55%,
+    rgba(244, 114, 182, 0.12) 100%
+  );
+  border-color: rgba(253, 230, 138, 0.42);
+}
+
+/* Mouse Spotlight Border Glow (Safari + Chrome mask-composite) */
+.bento-spotlight-border {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(240, 231, 255, 0.95) 0%,
+    rgba(176, 146, 255, 0.52) 42%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.28s ease;
+}
+
+.bento-spotlight-surface {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    300px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(232, 222, 255, 0.16) 0%,
+    rgba(167, 139, 250, 0.06) 44%,
+    rgba(255, 255, 255, 0) 74%
+  );
+  transition: opacity 0.28s ease;
+}
+
+/* Satin Claymorphism Frame for Live Mascot Video */
+.mascot-video-stage {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(216, 200, 255, 0.16) 50%,
+    rgba(116, 86, 224, 0.2) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.36);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -10px 22px rgba(32, 18, 88, 0.28),
+    0 28px 60px -14px rgba(10, 5, 34, 0.62),
+    0 0 42px -8px rgba(167, 139, 250, 0.45);
+}
+
+/* Secondary inner satin card / pill */
+.bento-inner-pill {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.32),
+    inset 0 -4px 10px rgba(20, 12, 54, 0.18),
+    0 6px 16px -6px rgba(10, 6, 30, 0.32);
+}
+
+/* Glossy Satin Clay CTA Button */
+.clay-cta-button {
+  background: linear-gradient(180deg, #9C7BFF 0%, #7C56F2 55%, #653EE0 100%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.52),
+    inset 0 -6px 14px rgba(45, 20, 125, 0.42),
+    0 14px 32px -6px rgba(101, 62, 224, 0.62),
+    0 4px 10px -2px rgba(12, 7, 36, 0.4);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.clay-cta-button:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.6),
+    inset 0 -6px 14px rgba(45, 20, 125, 0.42),
+    0 18px 38px -6px rgba(124, 86, 242, 0.72),
+    0 6px 14px -2px rgba(12, 7, 36, 0.45);
+}
+
+/* iOS Dynamic Island Glossy Black Capsule */
+.dynamic-island {
+  background: linear-gradient(180deg, #161422 0%, #09080F 55%, #05050A 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.7),
+    0 12px 28px -6px rgba(5, 3, 18, 0.65);
+}
+
+/* Floating Glass Dock */
+.ios-glass-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  backdrop-filter: blur(32px) saturate(160%);
+  -webkit-backdrop-filter: blur(32px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -6px 16px rgba(18, 12, 48, 0.24),
+    0 20px 44px -10px rgba(8, 5, 26, 0.56);
+}
+
+/* iMessage Satin Speech Bubble */
+.imessage-bubble {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(244, 240, 255, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 1),
+    inset 0 -6px 14px rgba(124, 96, 232, 0.14),
+    0 18px 36px -8px rgba(14, 9, 40, 0.46),
+    0 4px 10px -2px rgba(24, 16, 62, 0.25);
+}
+
+/* ───────── 3D Satin Claymorphism Floating Mathematical Waterfall ───────── */
+@property --clay-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #a855f7;
+}
+
+/* Pure standalone 3D Satin Clay glyph (no circles/boxes) with dynamic color & synchronized glow */
+.clay-glyph-3d {
+  --clay-color: #a855f7;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  user-select: none;
+  pointer-events: none;
+  background-image: linear-gradient(
+    148deg,
+    color-mix(in srgb, var(--clay-color) 22%, #ffffff) 0%,
+    color-mix(in srgb, var(--clay-color) 72%, #ffffff) 30%,
+    var(--clay-color) 62%,
+    color-mix(in srgb, var(--clay-color) 52%, #170a3d) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter:
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.32))
+    drop-shadow(0 4px 0 color-mix(in srgb, var(--clay-color) 42%, #120732))
+    drop-shadow(0 10px 18px rgba(10, 5, 28, 0.44))
+    drop-shadow(0 0 18px color-mix(in srgb, var(--clay-color) 65%, transparent));
+  transform-style: preserve-3d;
+}
+
+/* 8 independent harmonious 3–4 color cycles */
+@keyframes clay-cycle-1 {
+  0%, 100% { --clay-color: #a855f7; } /* neon purple */
+  33% { --clay-color: #38bdf8; }      /* electric cyan */
+  66% { --clay-color: #f472b6; }      /* soft pink */
+}
+
+@keyframes clay-cycle-2 {
+  0%, 100% { --clay-color: #3b82f6; } /* electric blue */
+  25% { --clay-color: #2dd4bf; }      /* mint cyan */
+  50% { --clay-color: #a78bfa; }      /* soft lavender purple */
+  75% { --clay-color: #fb7185; }      /* coral */
+}
+
+@keyframes clay-cycle-3 {
+  0%, 100% { --clay-color: #e879f9; } /* magenta */
+  33% { --clay-color: #fb923c; }      /* warm orange */
+  66% { --clay-color: #60a5fa; }      /* electric sky blue */
+}
+
+@keyframes clay-cycle-4 {
+  0%, 100% { --clay-color: #34d399; } /* mint green */
+  25% { --clay-color: #22d3ee; }      /* cyan */
+  50% { --clay-color: #c084fc; }      /* neon purple */
+  75% { --clay-color: #fbbf24; }      /* soft yellow */
+}
+
+@keyframes clay-cycle-5 {
+  0%, 100% { --clay-color: #fb7185; } /* coral */
+  33% { --clay-color: #fbbf24; }      /* soft yellow */
+  66% { --clay-color: #e879f9; }      /* magenta */
+}
+
+@keyframes clay-cycle-6 {
+  0%, 100% { --clay-color: #22d3ee; } /* cyan */
+  25% { --clay-color: #6366f1; }      /* electric indigo-blue */
+  50% { --clay-color: #f472b6; }      /* pink */
+  75% { --clay-color: #34d399; }      /* mint green */
+}
+
+@keyframes clay-cycle-7 {
+  0%, 100% { --clay-color: #fb923c; } /* warm orange */
+  33% { --clay-color: #f472b6; }      /* pink */
+  66% { --clay-color: #a855f7; }      /* neon purple */
+}
+
+@keyframes clay-cycle-8 {
+  0%, 100% { --clay-color: #fbbf24; } /* soft yellow */
+  25% { --clay-color: #fb7185; }      /* coral */
+  50% { --clay-color: #38bdf8; }      /* electric blue-cyan */
+  75% { --clay-color: #34d399; }      /* mint green */
+}
+
+/* 4 continuous GPU-accelerated waterfall cascade tracks (gliding smoothly from top past bottom with scattered X drift) */
+@keyframes clay-cascade-a {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, -16vh, 0) rotateX(-12deg) rotateY(-14deg) rotateZ(-16deg) scale(0.92);
+  }
+  8% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(28px, 16vh, 0) rotateX(10deg) rotateY(14deg) rotateZ(-4deg) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-22px, 49vh, 0) rotateX(-8deg) rotateY(-16deg) rotateZ(12deg) scale(0.97);
+  }
+  75% {
+    transform: translate3d(34px, 82vh, 0) rotateX(12deg) rotateY(12deg) rotateZ(22deg) scale(1.03);
+  }
+  91% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(8px, 114vh, 0) rotateX(-6deg) rotateY(-10deg) rotateZ(30deg) scale(0.94);
+  }
+}
+
+@keyframes clay-cascade-b {
+  0% {
+    opacity: 0;
+    transform: translate3d(16px, -16vh, 0) rotateX(10deg) rotateY(14deg) rotateZ(14deg) scale(0.94);
+  }
+  8% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(-32px, 16vh, 0) rotateX(-12deg) rotateY(-10deg) rotateZ(2deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(18px, 49vh, 0) rotateX(14deg) rotateY(16deg) rotateZ(-12deg) scale(1.05);
+  }
+  75% {
+    transform: translate3d(-38px, 82vh, 0) rotateX(-10deg) rotateY(-14deg) rotateZ(-24deg) scale(0.97);
+  }
+  91% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-56px, 114vh, 0) rotateX(8deg) rotateY(10deg) rotateZ(-34deg) scale(0.92);
+  }
+}
+
+@keyframes clay-cascade-c {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24px, -16vh, 0) rotateX(8deg) rotateY(-16deg) rotateZ(-10deg) scale(0.95);
+  }
+  8% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(16px, 16vh, 0) rotateX(-10deg) rotateY(12deg) rotateZ(8deg) scale(1.04);
+  }
+  50% {
+    transform: translate3d(44px, 49vh, 0) rotateX(12deg) rotateY(18deg) rotateZ(18deg) scale(0.98);
+  }
+  75% {
+    transform: translate3d(20px, 82vh, 0) rotateX(-14deg) rotateY(-12deg) rotateZ(6deg) scale(1.03);
+  }
+  91% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(62px, 114vh, 0) rotateX(10deg) rotateY(14deg) rotateZ(-6deg) scale(0.93);
+  }
+}
+
+@keyframes clay-cascade-d {
+  0% {
+    opacity: 0;
+    transform: translate3d(8px, -16vh, 0) rotateX(-14deg) rotateY(10deg) rotateZ(18deg) scale(0.93);
+  }
+  8% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(-18px, 16vh, 0) rotateX(12deg) rotateY(-14deg) rotateZ(6deg) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-44px, 49vh, 0) rotateX(-10deg) rotateY(12deg) rotateZ(-8deg) scale(0.97);
+  }
+  75% {
+    transform: translate3d(-12px, 82vh, 0) rotateX(14deg) rotateY(-10deg) rotateZ(-18deg) scale(1.04);
+  }
+  91% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-36px, 114vh, 0) rotateX(-8deg) rotateY(14deg) rotateZ(-28deg) scale(0.94);
+  }
+}
+
+.clay-cascade-wrapper {
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+}
+
+/* ───────── Cinematic upgrade ───────── */
+.zerek-gradient-text {
+  background-image: linear-gradient(120deg, #ffffff 0%, #e6dcff 35%, #b79cff 70%, #ffffff 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: zerek-gradient-shimmer 7s ease-in-out infinite;
+  filter: drop-shadow(0 6px 18px rgba(14, 8, 44, 0.35));
+}
+
+@keyframes zerek-gradient-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes zerek-bg-drift {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+}
+
+@keyframes zerek-twinkle {
+  0%, 100% { opacity: 0.15; transform: translateY(0) scale(0.8); }
+  50% { opacity: 0.85; transform: translateY(-16px) scale(1.15); }
+}
+
+/* Mobile: slides become scrollable top-aligned stacks without clipping */
+@media (max-width: 1023px) {
+  .slide-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    align-items: flex-start !important;
+    padding-top: 0.35rem;
+  }
+  .slide-scroll > section {
+    height: auto !important;
+    min-height: 0 !important;
+    align-items: start !important;
+    padding-bottom: 2.5rem !important;
+  }
+  .slide-scroll [class*="max-h-"] {
+    max-height: none !important;
+    height: auto !important;
+    justify-content: flex-start !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zerek-gradient-text { animation: none; }
+  .zerek-canvas-bg { animation: none !important; }
+  .zerek-particle { animation: none !important; opacity: 0.35 !important; }
+  .clay-cascade-wrapper,
+  .clay-glyph-3d { animation: none !important; }
+  .clay-cascade-wrapper { opacity: 0.5 !important; transform: translate3d(0, 42vh, 0) !important; }
+}
+
+@keyframes zerek-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { [style*='zerek-spin'] { animation: none !important; } }
