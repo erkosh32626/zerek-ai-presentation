@@ -3,14 +3,12 @@ import { motion } from 'framer-motion'
 import {
   ExternalLink,
   Globe,
-  ImageOff,
-  MonitorPlay,
   Radio,
   WifiOff,
 } from 'lucide-react'
-import offlinePreviewImg from '../assets/demo/offline-preview.png'
 import { InteractiveBentoCard } from '../components/BentoSurface'
 import { MascotSlot } from '../components/MascotSlot'
+import { OfflineDemoPlayer } from '../components/OfflineDemoPlayer'
 import { SLIDE_SPRING } from '../lib/motion'
 
 const LIVE_DEMO_URL = 'https://eseptaldau-ai.vercel.app/'
@@ -18,7 +16,6 @@ const LIVE_DEMO_URL = 'https://eseptaldau-ai.vercel.app/'
 export function Slide06LiveDemo() {
   const [mode, setMode] = useState<'live' | 'offline'>('live')
   const [iframeLoaded, setIframeLoaded] = useState(false)
-  const [offlineImgFailed, setOfflineImgFailed] = useState(false)
 
   return (
     <section
@@ -35,7 +32,7 @@ export function Slide06LiveDemo() {
         <MascotSlot size="md" />
       </motion.div>
 
-      {/* Right: iOS Browser Window with Live Iframe & Offline Reserve Toggle */}
+      {/* Right: iOS Browser Window with Live Iframe & Offline Video Player Toggle */}
       <motion.div
         initial={{ opacity: 0, x: 24 }}
         animate={{ opacity: 1, x: 0 }}
@@ -43,11 +40,11 @@ export function Slide06LiveDemo() {
         className="flex h-[520px] sm:h-[570px] lg:h-[min(640px,100%)] w-full flex-col lg:col-span-9"
       >
         <InteractiveBentoCard
-          maxTilt={2}
+          maxTilt={1.5}
           className="flex h-full w-full flex-col p-3 sm:p-3.5"
         >
           {/* iOS Window Top Bar */}
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-black/25 px-3 py-2">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-black/25 px-3 py-2">
             {/* Left: iOS dots + URL Pill */}
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
@@ -92,7 +89,7 @@ export function Slide06LiveDemo() {
                   }`}
                 >
                   <WifiOff className="h-3 w-3" />
-                  <span>Офлайн резерв (Скриншот/Видео)</span>
+                  <span>Офлайн резерв (Видео)</span>
                 </button>
               </div>
 
@@ -137,8 +134,8 @@ export function Slide06LiveDemo() {
                       Тікелей веб-қосымша жүктелуде...
                     </p>
                     <p className="text-[12.5px] text-violet-200/75">
-                      Интернет байланысы болмаса, жоғарыдан «Офлайн резерв»
-                      режиміне ауыстырыңыз.
+                      Интернет байланысы болмаса, жоғарыдан «Офлайн резерв
+                      (Видео)» режиміне ауыстырыңыз.
                     </p>
                   </div>
                 )}
@@ -151,52 +148,7 @@ export function Slide06LiveDemo() {
                 />
               </>
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                {!offlineImgFailed ? (
-                  <img
-                    src={offlinePreviewImg}
-                    alt="Zerek AI офлайн резерв скриншоты"
-                    onError={() => setOfflineImgFailed(true)}
-                    className="h-full w-full rounded-xl object-contain"
-                  />
-                ) : (
-                  <div className="flex max-w-[560px] flex-col items-center gap-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-violet-300/35 bg-violet-500/20 text-violet-200">
-                      <MonitorPlay className="h-7 w-7" />
-                    </div>
-                    <div className="space-y-1.5">
-                      <h2 className="font-display text-xl font-extrabold text-white">
-                        Офлайн резерв режимі дайын
-                      </h2>
-                      <p className="text-[14px] leading-relaxed text-violet-100/85">
-                        Интернет үзілген жағдайда көрсетілетін резервтік
-                        скриншот аймағы.
-                      </p>
-                    </div>
-
-                    {/* Minimal illustrative offline preview using only real Slide 4 example */}
-                    <div className="w-full rounded-2xl border border-white/15 bg-white/8 p-4 text-left space-y-2.5">
-                      <div className="flex items-center justify-between text-[11.5px] font-semibold text-violet-200">
-                        <span>Zerek AI — Офлайн алдын ала көрініс</span>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-violet-100">
-                          <ImageOff className="h-3 w-3" />
-                          <span>Резервтік режим</span>
-                        </span>
-                      </div>
-                      <div className="rounded-xl border border-rose-300/30 bg-rose-500/15 px-3.5 py-2 font-display text-[15px] font-bold text-white">
-                        (a + b)² = a² + b² → Ортаңғы 2ab мүшесі түсіп қалған
-                      </div>
-                      <p className="text-[12.5px] text-violet-100/80">
-                        Дайын скриншотты{' '}
-                        <code className="rounded bg-black/30 px-1.5 py-0.5 text-violet-200">
-                          public/demo/offline-preview.png
-                        </code>{' '}
-                        жолына салсаңыз, осы жерде автоматты түрде ашылады.
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
+              <OfflineDemoPlayer />
             )}
           </div>
         </InteractiveBentoCard>
