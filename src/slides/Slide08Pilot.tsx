@@ -281,7 +281,7 @@ export function Slide08Pilot() {
 
   return (
     <section
-      aria-label="08 / 09 — Пилоттық тестілеу"
+      aria-label="12 / 15 — Пилоттық тестілеу"
       className="mx-auto grid h-full w-full max-w-[1440px] grid-cols-1 items-center gap-6 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8"
     >
       {/* Left: Zerek Mascot (jump) */}

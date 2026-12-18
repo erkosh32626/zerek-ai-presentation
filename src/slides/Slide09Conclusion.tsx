@@ -119,7 +119,7 @@ export function Slide09Conclusion({ onRestart }: Slide09ConclusionProps) {
 
   return (
     <section
-      aria-label="09 / 09 — Қорытынды және Болашақ"
+      aria-label="15 / 15 — Қорытынды және Болашақ"
       className="relative mx-auto grid h-full w-full max-w-[1260px] grid-cols-1 items-center gap-6 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8"
     >
       {/* Cinematic ending: slow spotlight + light rays */}

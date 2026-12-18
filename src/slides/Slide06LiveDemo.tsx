@@ -22,7 +22,7 @@ export function Slide06LiveDemo() {
 
   return (
     <section
-      aria-label="06 / 09 — LIVE DEMO"
+      aria-label="09 / 15 — LIVE DEMO"
       className="mx-auto grid h-full w-full max-w-[1500px] grid-cols-1 items-center gap-5 px-5 sm:px-8 lg:grid-cols-12 lg:gap-7"
     >
       {/* Left: Zerek Mascot (jump) */}
@@ -107,6 +107,23 @@ export function Slide06LiveDemo() {
                 <ExternalLink className="h-3 w-3" />
               </a>
             </div>
+          </div>
+
+          {/* Compact 4-step Live Demo Scenario Strip */}
+          <div className="mb-2.5 flex flex-wrap items-center gap-1.5 px-1">
+            {[
+              '1. Дәптер фотосын жүктеу',
+              '2. Зерек қатені табады',
+              '3. Сократтық сұрақ',
+              '4. Оқушы өзі түзетеді',
+            ].map((step) => (
+              <span
+                key={step}
+                className="bento-inner-pill rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-violet-100/90"
+              >
+                {step}
+              </span>
+            ))}
           </div>
 
           {/* Main Window Viewport */}

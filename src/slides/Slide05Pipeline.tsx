@@ -172,7 +172,7 @@ export function Slide05Pipeline() {
 
   return (
     <section
-      aria-label="05 / 09 — Жұмыс процесі"
+      aria-label="07 / 15 — Жұмыс процесі"
       className="mx-auto grid h-full w-full max-w-[1260px] grid-cols-1 items-center gap-6 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8"
     >
       {/* Left: Zerek Mascot (point) */}

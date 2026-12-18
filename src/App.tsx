@@ -21,13 +21,19 @@ import {
 } from './lib/transitions'
 import { Slide01Title } from './slides/Slide01Title'
 import { Slide02Research } from './slides/Slide02Research'
+import { Slide02WhyErrors } from './slides/Slide02WhyErrors'
 import { Slide03Problem } from './slides/Slide03Problem'
 import { Slide04Theory } from './slides/Slide04Theory'
+import { Slide05ComparisonTable } from './slides/Slide05ComparisonTable'
 import { Slide05Pipeline } from './slides/Slide05Pipeline'
 import { Slide06LiveDemo } from './slides/Slide06LiveDemo'
 import { Slide07Benchmark } from './slides/Slide07Benchmark'
+import { Slide08Architecture } from './slides/Slide08Architecture'
 import { Slide08Pilot } from './slides/Slide08Pilot'
 import { Slide09Conclusion } from './slides/Slide09Conclusion'
+import { Slide10Walkthrough } from './slides/Slide10Walkthrough'
+import { Slide13TeacherAnalytics } from './slides/Slide13TeacherAnalytics'
+import { Slide14Methodology } from './slides/Slide14Methodology'
 
 interface NavState {
   index: number
@@ -57,10 +63,10 @@ export default function App() {
 
   const registerSlot = useCallback((slideId: number, info: MascotSlotInfo | null) => {
     setSlots((prev) => {
-      if (info) return prev[slideId]?.el === info.el && prev[slideId]?.size === info.size
-        ? prev
-        : { ...prev, [slideId]: info }
-      // only clear if nothing else replaced it
+      if (info)
+        return prev[slideId]?.el === info.el && prev[slideId]?.size === info.size
+          ? prev
+          : { ...prev, [slideId]: info }
       if (!prev[slideId]) return prev
       const next = { ...prev }
       delete next[slideId]
@@ -76,7 +82,7 @@ export default function App() {
       if (to === from || now < lockUntil.current) return
 
       const { spec, dir } = effectForNavigation(from, to, reduced)
-      lockUntil.current = now + spec.duration * 1000 * 0.82
+      lockUntil.current = now + spec.duration * 1000 * 0.8
       indexRef.current = to
       setNav((prev) => ({ index: to, dir, nonce: prev.nonce + 1, spec }))
 
@@ -154,7 +160,7 @@ export default function App() {
   const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
     const t = event.touches[0]
     const el = event.target as HTMLElement
-    touchStart.current = el.closest('[data-no-swipe], [role="dialog"], .recharts-wrapper')
+    touchStart.current = el.closest('[data-no-swipe], [role="dialog"], .recharts-wrapper, table')
       ? null
       : { x: t.clientX, y: t.clientY }
   }
@@ -183,20 +189,32 @@ export default function App() {
       case 1:
         return <Slide01Title onStart={goNext} />
       case 2:
-        return <Slide02Research />
+        return <Slide02WhyErrors />
       case 3:
-        return <Slide03Problem />
+        return <Slide02Research />
       case 4:
-        return <Slide04Theory />
+        return <Slide03Problem />
       case 5:
-        return <Slide05Pipeline />
+        return <Slide05ComparisonTable />
       case 6:
-        return <Slide06LiveDemo />
+        return <Slide04Theory />
       case 7:
-        return <Slide07Benchmark />
+        return <Slide05Pipeline />
       case 8:
-        return <Slide08Pilot />
+        return <Slide08Architecture />
       case 9:
+        return <Slide06LiveDemo />
+      case 10:
+        return <Slide10Walkthrough />
+      case 11:
+        return <Slide07Benchmark />
+      case 12:
+        return <Slide08Pilot />
+      case 13:
+        return <Slide13TeacherAnalytics />
+      case 14:
+        return <Slide14Methodology />
+      case 15:
         return <Slide09Conclusion onRestart={() => goToSlide(0)} />
       default:
         return <Slide01Title onStart={goNext} />
@@ -211,7 +229,7 @@ export default function App() {
           onTouchEnd={onTouchEnd}
           className="relative flex h-dvh w-screen flex-col overflow-hidden text-white"
         >
-          {/* Animated gradient, particles, glow & parallax 3D math symbols */}
+          {/* Continuous 3D Satin Claymorphism Mathematical Waterfall */}
           <MathBackground slideIndex={nav.index} />
 
           {/* Animated progress bar */}
@@ -235,7 +253,7 @@ export default function App() {
           {/* Top iOS Status Bar + Dynamic Island */}
           <IOSStatusBar currentSlide={currentSlide} />
 
-          {/* Main 100vh slide viewport (3D perspective for the cube transition) */}
+          {/* Main 100vh slide viewport (3D perspective for cube / flip transitions) */}
           <main
             className="relative z-10 min-h-0 flex-1 overflow-hidden"
             style={{ perspective: 2200 }}
@@ -257,7 +275,7 @@ export default function App() {
               </motion.div>
             </AnimatePresence>
 
-            {/* Transition effects: light sweep / particle dissolve / letterbox */}
+            {/* 14-transition overlays (sweep, liquid, circle, diamond, curtain, prism, vortex, particles, letterbox) */}
             <TransitionOverlay
               kind={overlay}
               nonce={nav.nonce}
@@ -265,12 +283,13 @@ export default function App() {
               duration={nav.spec.duration}
             />
 
-            {/* Persistent owl – one set of GIFs for the whole deck */}
+            {/* Persistent owl – always mounted (never restarts GIFs), hides smoothly on wide slides */}
             <MascotLayer
               slideId={currentSlide.id}
               pose={currentSlide.pose}
               speech={currentSlide.bubbleText}
               slots={slots}
+              visible={currentSlide.showMascot}
             />
           </main>
 

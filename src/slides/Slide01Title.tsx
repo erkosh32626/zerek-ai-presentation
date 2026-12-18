@@ -19,7 +19,7 @@ const AUTHORS = [
 export function Slide01Title({ onStart }: Slide01TitleProps) {
   return (
     <section
-      aria-label="01 / 09 — Титул"
+      aria-label="01 / 15 — Титул"
       className="mx-auto grid h-full w-full max-w-[1220px] grid-cols-1 items-center gap-6 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10"
     >
       {/* Left Column: Zerek Mascot + iMessage Speech Bubble */}

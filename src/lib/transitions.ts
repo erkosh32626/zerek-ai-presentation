@@ -3,21 +3,37 @@ import { CINEMATIC_EASE } from './motion'
 
 export type EffectId =
   | 'zoomThrough'
+  | 'diamondIris'
   | 'liquid'
+  | 'curtainSplit'
   | 'parallax'
   | 'cube'
+  | 'prismSlice'
   | 'sweep'
+  | 'portalFlip'
   | 'circle'
   | 'particles'
+  | 'depthDrop'
+  | 'vortexSpiral'
   | 'cinematic'
   | 'fade'
 
-export type OverlayKind = 'sweep' | 'particles' | 'letterbox' | 'liquid' | 'circle' | null
+export type OverlayKind =
+  | 'sweep'
+  | 'particles'
+  | 'letterbox'
+  | 'liquid'
+  | 'circle'
+  | 'diamond'
+  | 'curtain'
+  | 'prism'
+  | 'vortex'
+  | null
 
 export interface EffectSpec {
   id: EffectId
   label: string
-  /** seconds (700–1100 ms brief) */
+  /** seconds (750–1100 ms brief) */
   duration: number
   overlay: OverlayKind
 }
@@ -25,15 +41,21 @@ export interface EffectSpec {
 /** Balanced cinematic ease-in-out so mid-transition effects stay unmistakably visible */
 const SYMMETRIC_EASE = [0.65, 0, 0.35, 1] as const
 
-/** One effect per slide pair: 1→2 uses [0], 2→3 uses [1] … 8→9 uses [7] */
+/** 14 unique cinematic transitions — one distinct effect for every slide pair (1→2 … 14→15) */
 export const EFFECTS: EffectSpec[] = [
   { id: 'zoomThrough', label: 'Zoom Through', duration: 0.9, overlay: null },
+  { id: 'diamondIris', label: 'Diamond Iris', duration: 0.95, overlay: 'diamond' },
   { id: 'liquid', label: 'Liquid Morph', duration: 1.0, overlay: 'liquid' },
+  { id: 'curtainSplit', label: 'Split Curtain', duration: 0.9, overlay: 'curtain' },
   { id: 'parallax', label: 'Parallax Slide', duration: 0.85, overlay: null },
   { id: 'cube', label: '3D Cube Rotation', duration: 1.0, overlay: null },
+  { id: 'prismSlice', label: 'Prism Diagonal Slice', duration: 0.95, overlay: 'prism' },
   { id: 'sweep', label: 'Light Sweep Wipe', duration: 0.9, overlay: 'sweep' },
+  { id: 'portalFlip', label: '3D Portal Flip', duration: 0.95, overlay: null },
   { id: 'circle', label: 'Circular Reveal', duration: 1.0, overlay: 'circle' },
   { id: 'particles', label: 'Particle Dissolve', duration: 1.0, overlay: 'particles' },
+  { id: 'depthDrop', label: '3D Depth Cascade', duration: 0.9, overlay: null },
+  { id: 'vortexSpiral', label: 'Cosmic Vortex', duration: 0.95, overlay: 'vortex' },
   { id: 'cinematic', label: 'Cinematic Zoom', duration: 1.1, overlay: 'letterbox' },
 ]
 
@@ -44,7 +66,7 @@ export const FADE_EFFECT: EffectSpec = {
   overlay: null,
 }
 
-/** Effect used when travelling between two slides (same effect forward & back). */
+/** Effect used when travelling between two slides (same effect forward & mirrored in reverse). */
 export function effectForNavigation(
   from: number,
   to: number,
@@ -102,6 +124,18 @@ function wipeClip(fromRight: boolean) {
   )
 }
 
+/** Vertical center slit that opens horizontally like a stage curtain */
+const CURTAIN_CLOSED = 'polygon(50% 0%, 50% 0%, 50% 100%, 50% 100%)'
+const CURTAIN_OPEN = 'polygon(-5% 0%, 105% 0%, 105% 100%, -5% 100%)'
+
+/** Diamond rhombus clip from center point to full screen */
+const DIAMOND_CLOSED = 'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)'
+const DIAMOND_OPEN = 'polygon(50% -70%, 170% 50%, 50% 170%, -70% 50%)'
+
+/** Diagonal prism slash from bottom-left to top-right */
+const PRISM_CLOSED = 'polygon(0% 100%, 0% 100%, 100% 0%, 100% 0%)'
+const PRISM_OPEN = 'polygon(-40% 140%, 140% 140%, 140% -40%, -40% -40%)'
+
 /* ───────────── state builder ───────────── */
 
 interface MotionState {
@@ -110,7 +144,9 @@ interface MotionState {
   y?: number | string
   scale?: number
   opacity?: number
+  rotateX?: number
   rotateY?: number
+  rotateZ?: number
   filter?: string
   clipPath?: string
   zIndex?: number
@@ -119,10 +155,12 @@ interface MotionState {
 const BASE: Required<MotionState> = {
   originZ: 0,
   x: '0%',
-  y: 0,
+  y: '0%',
   scale: 1,
   opacity: 1,
+  rotateX: 0,
   rotateY: 0,
+  rotateZ: 0,
   filter: 'blur(0px)',
   clipPath: CLIP_FULL,
   zIndex: 1,
@@ -161,6 +199,15 @@ function exitState(
   return { ...base, pointerEvents: 'none' }
 }
 
+const CLIP_TOP_EFFECTS = new Set<EffectId>([
+  'liquid',
+  'sweep',
+  'circle',
+  'diamondIris',
+  'curtainSplit',
+  'prismSlice',
+])
+
 function buildStates(c: TransitionCustom) {
   const { dir } = c
   const cubeDepth =
@@ -181,6 +228,19 @@ function buildStates(c: TransitionCustom) {
       exitExtra = { opacity: { duration: c.duration * 0.78, ease: 'easeIn' } }
       enterDelay = c.duration * 0.1
       break
+
+    case 'diamondIris':
+      ease = SYMMETRIC_EASE
+      centerClip = DIAMOND_OPEN
+      if (dir > 0) {
+        enter = { clipPath: DIAMOND_CLOSED, scale: 1.04, zIndex: 2 }
+        exit = { clipPath: DIAMOND_OPEN, scale: 0.92, opacity: 0.25, filter: 'blur(6px)', zIndex: 1 }
+      } else {
+        enter = { clipPath: DIAMOND_OPEN, scale: 0.92, opacity: 0.25, filter: 'blur(6px)', zIndex: 1 }
+        exit = { clipPath: DIAMOND_CLOSED, scale: 1.04, zIndex: 2 }
+      }
+      break
+
     case 'liquid': {
       ease = SYMMETRIC_EASE
       const ox = dir > 0 ? 92 : 8
@@ -195,17 +255,44 @@ function buildStates(c: TransitionCustom) {
       }
       break
     }
+
+    case 'curtainSplit':
+      ease = SYMMETRIC_EASE
+      centerClip = CURTAIN_OPEN
+      if (dir > 0) {
+        enter = { clipPath: CURTAIN_CLOSED, scale: 1.03, zIndex: 2 }
+        exit = { clipPath: CURTAIN_OPEN, scale: 0.94, opacity: 0.3, filter: 'blur(5px)', zIndex: 1 }
+      } else {
+        enter = { clipPath: CURTAIN_OPEN, scale: 0.94, opacity: 0.3, filter: 'blur(5px)', zIndex: 1 }
+        exit = { clipPath: CURTAIN_CLOSED, scale: 1.03, zIndex: 2 }
+      }
+      break
+
     case 'parallax':
       ease = SYMMETRIC_EASE
       enter = { x: `${dir * 100}%`, scale: 1.03, opacity: 1, zIndex: 2 }
       exit = { x: `${-dir * 42}%`, scale: 0.88, opacity: 0, filter: 'blur(4px)', zIndex: 1 }
       exitExtra = { opacity: { duration: c.duration, ease: 'easeIn' } }
       break
+
     case 'cube':
       ease = SYMMETRIC_EASE
       enter = { rotateY: dir * 90, opacity: 0.2, originZ: cubeDepth }
       exit = { rotateY: -dir * 90, opacity: 0.2, originZ: cubeDepth }
       break
+
+    case 'prismSlice':
+      ease = SYMMETRIC_EASE
+      centerClip = PRISM_OPEN
+      if (dir > 0) {
+        enter = { clipPath: PRISM_CLOSED, scale: 1.04, zIndex: 2 }
+        exit = { clipPath: PRISM_OPEN, scale: 0.94, opacity: 0.3, filter: 'blur(6px)', zIndex: 1 }
+      } else {
+        enter = { clipPath: PRISM_OPEN, scale: 0.94, opacity: 0.3, filter: 'blur(6px)', zIndex: 1 }
+        exit = { clipPath: PRISM_CLOSED, scale: 1.04, zIndex: 2 }
+      }
+      break
+
     case 'sweep':
       ease = SYMMETRIC_EASE
       if (dir > 0) {
@@ -216,6 +303,15 @@ function buildStates(c: TransitionCustom) {
         exit = { clipPath: wipeClip(false), zIndex: 2 }
       }
       break
+
+    case 'portalFlip':
+      ease = SYMMETRIC_EASE
+      enter = { rotateY: dir * -78, scale: 0.82, opacity: 0, filter: 'blur(8px)', zIndex: 2 }
+      exit = { rotateY: dir * 78, scale: 0.82, opacity: 0, filter: 'blur(8px)', zIndex: 1 }
+      enterDelay = c.duration * 0.14
+      exitExtra = { opacity: { duration: c.duration * 0.65, ease: 'easeIn' } }
+      break
+
     case 'circle':
       ease = SYMMETRIC_EASE
       centerClip = 'circle(115% at 50% 50%)'
@@ -227,6 +323,7 @@ function buildStates(c: TransitionCustom) {
         exit = { clipPath: 'circle(0% at 50% 50%)', zIndex: 2, scale: 1.03 }
       }
       break
+
     case 'particles':
       ease = SYMMETRIC_EASE
       enter = { opacity: 0, filter: 'blur(16px)', scale: dir > 0 ? 0.96 : 1.04, zIndex: 1 }
@@ -234,6 +331,23 @@ function buildStates(c: TransitionCustom) {
       enterDelay = c.duration * 0.26
       exitExtra = { opacity: { duration: c.duration * 0.72, ease: 'easeIn' } }
       break
+
+    case 'depthDrop':
+      ease = SYMMETRIC_EASE
+      enter = { y: `${-dir * 52}%`, rotateX: dir * 16, scale: 0.9, opacity: 0, filter: 'blur(8px)', zIndex: 2 }
+      exit = { y: `${dir * 42}%`, rotateX: -dir * 14, scale: 0.86, opacity: 0, filter: 'blur(10px)', zIndex: 1 }
+      enterDelay = c.duration * 0.1
+      exitExtra = { opacity: { duration: c.duration * 0.75, ease: 'easeIn' } }
+      break
+
+    case 'vortexSpiral':
+      ease = SYMMETRIC_EASE
+      enter = { rotateZ: dir * -10, scale: dir > 0 ? 0.76 : 1.24, opacity: 0, filter: 'blur(14px)', zIndex: 2 }
+      exit = { rotateZ: dir * 10, scale: dir > 0 ? 1.24 : 0.76, opacity: 0, filter: 'blur(14px)', zIndex: 1 }
+      enterDelay = c.duration * 0.14
+      exitExtra = { opacity: { duration: c.duration * 0.72, ease: 'easeIn' } }
+      break
+
     case 'cinematic':
       ease = SYMMETRIC_EASE
       enter = { scale: dir > 0 ? 1.24 : 0.82, opacity: 0, filter: 'blur(18px)', zIndex: 1 }
@@ -241,6 +355,7 @@ function buildStates(c: TransitionCustom) {
       enterDelay = c.duration * 0.16
       exitExtra = { opacity: { duration: c.duration * 0.72, ease: 'easeIn' } }
       break
+
     case 'fade':
     default:
       enter = { opacity: 0 }
@@ -252,12 +367,7 @@ function buildStates(c: TransitionCustom) {
     {
       originZ: cubeDepth,
       clipPath: centerClip,
-      zIndex:
-        c.effect === 'liquid' || c.effect === 'sweep' || c.effect === 'circle'
-          ? dir > 0
-            ? 2
-            : 1
-          : 1,
+      zIndex: CLIP_TOP_EFFECTS.has(c.effect) ? (dir > 0 ? 2 : 1) : 1,
     },
     c,
     centerExtra,

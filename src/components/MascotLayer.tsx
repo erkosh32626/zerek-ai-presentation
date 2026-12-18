@@ -107,14 +107,22 @@ interface MascotLayerProps {
   pose: MascotPose
   speech: string
   slots: Record<number, MascotSlotInfo | undefined>
+  /** When false, owl smoothly fades out while GIFs keep looping in DOM */
+  visible?: boolean
 }
 
 /**
  * Persistent Zerek owl. Lives above the slides, so the five GIFs stay mounted
  * (and keep looping infinitely) while pages transition. Only the position,
- * size, speech bubble and the visible pose cross-fade change.
+ * size, visibility, speech bubble and the visible pose cross-fade change.
  */
-export function MascotLayer({ slideId, pose, speech, slots }: MascotLayerProps) {
+export function MascotLayer({
+  slideId,
+  pose,
+  speech,
+  slots,
+  visible = true,
+}: MascotLayerProps) {
   const rootRef = useRef<HTMLDivElement | null>(null)
   const reduce = useReducedMotion()
   const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktop, getDesktopServer)
@@ -210,37 +218,45 @@ export function MascotLayer({ slideId, pose, speech, slots }: MascotLayerProps) 
   const words = speech.split(' ')
 
   return (
-    <div
+    <motion.div
       ref={rootRef}
       aria-live="polite"
+      aria-hidden={!visible}
+      initial={false}
+      animate={{
+        opacity: visible ? 1 : 0,
+        scale: visible ? 1 : 0.9,
+      }}
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
       className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
     >
       <motion.div style={{ x, y }} className="absolute top-0 left-0">
         <div className="relative -translate-x-1/2 -translate-y-1/2">
           {/* Speech Bubble Reveal: above owl on desktop, cleanly beside owl on mobile */}
           <AnimatePresence mode="wait">
-            <motion.div
-              key={`${slideId}-${isDesktop ? 'd' : 'm'}`}
-              variants={bubbleVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              style={
-                isDesktop
-                  ? { transformOrigin: '30% 100%', width: 'max-content' }
-                  : {
-                      transformOrigin: '0% 50%',
-                      left: 'calc(100% + 14px)',
-                      top: '50%',
-                      width: 'min(248px, calc(100vw - 144px))',
-                    }
-              }
-              className={
-                isDesktop
-                  ? 'absolute bottom-full left-1/2 z-20 mb-3 max-w-[330px] -translate-x-1/2'
-                  : 'absolute z-20 -translate-y-1/2'
-              }
-            >
+            {visible && (
+              <motion.div
+                key={`${slideId}-${isDesktop ? 'd' : 'm'}`}
+                variants={bubbleVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                style={
+                  isDesktop
+                    ? { transformOrigin: '30% 100%', width: 'max-content' }
+                    : {
+                        transformOrigin: '0% 50%',
+                        left: 'calc(100% + 14px)',
+                        top: '50%',
+                        width: 'min(248px, calc(100vw - 144px))',
+                      }
+                }
+                className={
+                  isDesktop
+                    ? 'absolute bottom-full left-1/2 z-20 mb-3 max-w-[330px] -translate-x-1/2'
+                    : 'absolute z-20 -translate-y-1/2'
+                }
+              >
               <div className="imessage-bubble relative rounded-[20px] px-3.5 py-2.5 text-left lg:rounded-[24px] lg:px-5 lg:py-3.5">
                 <div className="mb-0.5 flex items-center gap-1.5 lg:mb-1">
                   <span className="h-2 w-2 rounded-full bg-violet-500" />
@@ -290,7 +306,8 @@ export function MascotLayer({ slideId, pose, speech, slots }: MascotLayerProps) 
                   </svg>
                 )}
               </div>
-            </motion.div>
+              </motion.div>
+            )}
           </AnimatePresence>
 
           {/* Ambient halo */}
@@ -341,6 +358,6 @@ export function MascotLayer({ slideId, pose, speech, slots }: MascotLayerProps) 
           />
         </div>
       </motion.div>
-    </div>
+    </motion.div>
   )
 }

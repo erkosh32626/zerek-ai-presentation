@@ -190,7 +190,7 @@ export function Slide03Problem() {
 
   return (
     <section
-      aria-label="03 / 09 — Мәселе және Салыстыру"
+      aria-label="04 / 15 — Мәселе"
       className="mx-auto grid h-full w-full max-w-[1400px] grid-cols-1 items-center gap-6 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8"
     >
       {/* Left: Zerek Mascot (point) */}
@@ -213,7 +213,7 @@ export function Slide03Problem() {
         >
           <motion.div variants={STAGGER_ITEM} className="mb-3 px-1">
             <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              <AnimatedText mode="words" text="Мәселе және Салыстыру" delay={0.42} />
+              <AnimatedText mode="words" text="Мәселе" delay={0.42} />
             </h1>
           </motion.div>
 

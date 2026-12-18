@@ -179,7 +179,7 @@ export function Slide04Theory() {
 
   return (
     <section
-      aria-label="04 / 09 — Ғылыми негіз"
+      aria-label="06 / 15 — Ғылыми негіз"
       className="mx-auto grid h-full w-full max-w-[1260px] grid-cols-1 items-center gap-6 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8"
     >
       {/* Left: Zerek Mascot (think) */}

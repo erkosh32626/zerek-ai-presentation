@@ -65,7 +65,6 @@ function ParticleBurst({ duration, dir }: { duration: number; dir: 1 | -1 }) {
         p.x += p.vx * (1 + t * 2.6)
         p.y += p.vy * (1 + t * 1.5)
 
-        // Subtle luminous trail
         ctx.strokeStyle = `hsla(${p.hue}, 100%, ${p.lightness}%, ${alive * 0.55})`
         ctx.lineWidth = Math.max(1, p.r * 0.55)
         ctx.beginPath()
@@ -73,7 +72,6 @@ function ParticleBurst({ duration, dir }: { duration: number; dir: 1 | -1 }) {
         ctx.lineTo(p.x, p.y)
         ctx.stroke()
 
-        // Glowing spark core
         ctx.globalAlpha = alive * 0.95
         ctx.fillStyle = `hsl(${p.hue} 100% ${p.lightness}%)`
         ctx.shadowColor = `hsl(${p.hue} 100% 72%)`
@@ -157,6 +155,79 @@ export function TransitionOverlay({ kind, nonce, dir, duration }: TransitionOver
               border: '3px solid rgba(255, 255, 255, 0.75)',
             }}
             className="absolute left-1/2 top-1/2 h-[65vmax] w-[65vmax] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          />
+        )}
+
+        {kind === 'diamond' && (
+          <motion.div
+            key={`diamond-${nonce}`}
+            initial={{ scale: dir > 0 ? 0.05 : 2.4, rotate: 45, opacity: 0.9 }}
+            animate={{
+              scale: dir > 0 ? 2.4 : 0.05,
+              rotate: 45,
+              opacity: [0.25, 0.95, 0],
+            }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: duration, ease: [0.65, 0, 0.35, 1] }}
+            style={{
+              boxShadow:
+                '0 0 52px 12px rgba(56, 189, 248, 0.52), inset 0 0 34px 8px rgba(167, 139, 250, 0.48)',
+              border: '3px solid rgba(224, 242, 254, 0.8)',
+            }}
+            className="absolute left-1/2 top-1/2 h-[54vmax] w-[54vmax] -translate-x-1/2 -translate-y-1/2 rounded-[26px]"
+          />
+        )}
+
+        {kind === 'curtain' && (
+          <motion.div key={`curtain-${nonce}`} className="absolute inset-0">
+            <motion.div
+              initial={{ x: dir > 0 ? '0%' : '-52vw', opacity: 0.9 }}
+              animate={{ x: dir > 0 ? '-52vw' : '0%', opacity: [0.35, 0.95, 0] }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: duration, ease: [0.65, 0, 0.35, 1] }}
+              className="absolute left-1/2 top-0 h-full w-[3px] -translate-x-1/2 bg-gradient-to-b from-transparent via-violet-200 to-transparent shadow-[0_0_24px_6px_rgba(196,181,253,0.8)]"
+            />
+            <motion.div
+              initial={{ x: dir > 0 ? '0%' : '52vw', opacity: 0.9 }}
+              animate={{ x: dir > 0 ? '52vw' : '0%', opacity: [0.35, 0.95, 0] }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: duration, ease: [0.65, 0, 0.35, 1] }}
+              className="absolute left-1/2 top-0 h-full w-[3px] -translate-x-1/2 bg-gradient-to-b from-transparent via-fuchsia-200 to-transparent shadow-[0_0_24px_6px_rgba(232,121,249,0.75)]"
+            />
+          </motion.div>
+        )}
+
+        {kind === 'prism' && (
+          <motion.div
+            key={`prism-${nonce}`}
+            initial={{ x: dir > 0 ? '-60%' : '60%', y: dir > 0 ? '60%' : '-60%', opacity: 0.9 }}
+            animate={{ x: dir > 0 ? '60%' : '-60%', y: dir > 0 ? '-60%' : '60%', opacity: [0.25, 0.9, 0] }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: duration, ease: [0.65, 0, 0.35, 1] }}
+            className="absolute left-1/2 top-1/2 h-[220vmax] w-[14vmax] -translate-x-1/2 -translate-y-1/2 rotate-45"
+            style={{
+              background:
+                'linear-gradient(90deg, transparent 0%, rgba(56,189,248,0.35) 30%, rgba(255,255,255,0.8) 50%, rgba(232,121,249,0.38) 70%, transparent 100%)',
+              filter: 'blur(12px)',
+              mixBlendMode: 'screen',
+            }}
+          />
+        )}
+
+        {kind === 'vortex' && (
+          <motion.div
+            key={`vortex-${nonce}`}
+            initial={{ scale: dir > 0 ? 0.3 : 1.9, rotate: dir > 0 ? -90 : 90, opacity: 0.85 }}
+            animate={{ scale: dir > 0 ? 2.0 : 0.3, rotate: dir > 0 ? 90 : -90, opacity: [0.2, 0.75, 0] }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: duration, ease: [0.65, 0, 0.35, 1] }}
+            className="absolute left-1/2 top-1/2 h-[64vmax] w-[64vmax] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              background:
+                'conic-gradient(from 0deg, transparent 0deg, rgba(196,181,253,0.45) 60deg, transparent 120deg, rgba(56,189,248,0.4) 210deg, transparent 270deg, rgba(244,114,182,0.4) 320deg, transparent 360deg)',
+              filter: 'blur(24px)',
+              mixBlendMode: 'screen',
+            }}
           />
         )}
 

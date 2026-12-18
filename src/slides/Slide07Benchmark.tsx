@@ -259,7 +259,7 @@ export function Slide07Benchmark() {
 
   return (
     <section
-      aria-label="07 / 09 — Техникалық сынақ"
+      aria-label="11 / 15 — Техникалық сынақ"
       className="mx-auto grid h-full w-full max-w-[1440px] grid-cols-1 items-center gap-6 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8"
     >
       {/* Left: Zerek Mascot (thumb) */}
